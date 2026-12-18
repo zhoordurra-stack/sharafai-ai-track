@@ -1,0 +1,128 @@
+{
+    "name": "My workflow",
+    "nodes": [
+        {
+            "parameters": {
+                "chatId": "={{  }}",
+                "text": "={{ $json.output[0].content[0].text }}",
+                "additionalFields": {
+                    "appendAttribution": false
+                }
+            },
+            "type": "n8n-nodes-base.telegram",
+            "typeVersion": 1.2,
+            "position": [
+                448,
+                0
+            ],
+            "id": "",
+            "name": "Send a text message",
+            "webhookId": "af00c07a-8c8d-459c-b52b-94ff9dc44b21",
+            "credentials": {
+                "telegramApi": {
+                    "id": "",
+                    "name": "Unnamed credential"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "updates": [
+                    "message"
+                ],
+                "additionalFields": {}
+            },
+            "type": "n8n-nodes-base.telegramTrigger",
+            "typeVersion": 1.5,
+            "position": [
+                -128,
+                0
+            ],
+            "id": "",
+            "name": "Telegram Trigger",
+            "webhookId": "ea95c5bd-54a7-4f2c-a911-0b24484f250e",
+            "credentials": {
+                "telegramApi": {
+                    "id": "SzzqD9Ci5TZ6OvRi",
+                    "name": "Unnamed credential"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "modelId": {
+                    "__rl": true,
+                    "value": "gpt-6-luna",
+                    "mode": "list",
+                    "cachedResultName": "GPT-6-LUNA"
+                },
+                "responses": {
+                    "values": [
+                        {
+                            "content": "={{ $json.message.text }}"
+                        }
+                    ]
+                },
+                "builtInTools": {},
+                "options": {}
+            },
+            "type": "@n8n/n8n-nodes-langchain.openAi",
+            "typeVersion": 2.3,
+            "position": [
+                96,
+                0
+            ],
+            "id": "",
+            "name": "Message a model",
+            "credentials": {
+                "openAiApi": {
+                    "id": "xTeeqfNruuMpxPel",
+                    "name": "OpenAI account"
+                }
+            }
+        }
+    ],
+    "pinData": {},
+    "connections": {
+        "Telegram Trigger": {
+            "main": [
+                [
+                    {
+                        "node": "Message a model",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Send a text message": {
+            "main": [
+                []
+            ]
+        },
+        "Message a model": {
+            "main": [
+                [
+                    {
+                        "node": "Send a text message",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": false,
+    "settings": {
+        "executionOrder": "v1",
+        "binaryMode": "separate"
+    },
+    "versionId": "7ce82b6b-5ddc-49f2-baa9-d84c6525bf50",
+    "meta": {
+        "templateCredsSetupCompleted": true,
+        "instanceId": "3f9b015c64886e9c27bc09e82c3bbe8222bfba53805605554a6f4bd5f011c62f"
+    },
+    "nodeGroups": [],
+    "id": "3tlDb5v6YVLrAfRw",
+    "tags": []
+}
